@@ -18,7 +18,7 @@ jobs:
       release-pr: ${{ steps.release.outputs.pr }}
     steps:
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           # A non-default token lets the release pull request trigger its trusted CI and automerge workflows.
           token: ${{ secrets.CI_GITHUB_TOKEN }}
@@ -52,7 +52,7 @@ jobs:
           ref: ${{ steps.release-pr.outputs.head-ref }}
           token: ${{ secrets.CI_GITHUB_TOKEN }}
       - name: Install uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Synchronize the release lockfile
         run: uv lock
       - name: Commit synchronized lockfile
